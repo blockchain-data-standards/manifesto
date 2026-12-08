@@ -43,3 +43,9 @@ var reservedAccountKeys = map[string]bool{
 	"NativeLoader1111111111111111111111111111111": true,
 	"Sysvar1111111111111111111111111111111111111": true,
 }
+
+// IsReservedAccountKey reports whether address is in Agave's
+// ReservedAccountKeys::new_all_activated() set.
+func IsReservedAccountKey(address string) bool {
+	return reservedAccountKeys[address]
+}
