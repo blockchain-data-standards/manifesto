@@ -209,6 +209,9 @@ message GetSignaturesForAddressRequest {
   Commitment commitment = 5;
   optional bytes genesisHash = 6;
   optional uint64 minContextSlot = 7;
+  // Inclusive upper-bound slot for the scan and any before/until cursors.
+  // Absent => the reader's serveable tip.
+  optional uint64 maxSlot = 8;
 }
 
 message SignatureInfo {
